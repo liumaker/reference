@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>CN121661547B - 一种融合dsm侧边适配器的低空遥感地物要素提取方法 
+        - Google Patents</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="referrer" content="origin-when-crossorigin">
+    <link rel="canonical" href="https://patents.google.com/patent/CN121661547B/zh">
+    <meta name="description" content="
+     本发明公开了一种融合DSM侧边适配器的低空遥感地物要素提取方法。该方法以冻结参数的预训练视觉大模型为主干提取视觉特征，并行构建可训练的DSM侧边适配器以提取地物目标高程几何特征；利用跨模态注意力融合机制，以视觉特征为查询、高程几何特征为键值，动态引导高度信息注入，实现内容感知的自适应模态融合。此外，本发明采用并行提示解码策略，利用批量堆叠技术构建虚拟任务批次，将多类别语义分割重构为高维并行的提示驱动二元分割任务，在较少结构修改的前提下突破了大模型原生范式的限制，并结合通道互斥与竞争机制进行端到端微调。本发明显著提升了复杂场景下的地物要素提取精度与边界完整性，具有训练成本低、泛化性强、部署灵活的优点。 
+     
+   
+   ">
+    <meta name="DC.type" content="patent">
+    <meta name="DC.title" content="一种融合dsm侧边适配器的低空遥感地物要素提取方法 
+       ">
+    <meta name="DC.date" content="2026-02-06" scheme="dateSubmitted">
+    <meta name="DC.description" content="
+     本发明公开了一种融合DSM侧边适配器的低空遥感地物要素提取方法。该方法以冻结参数的预训练视觉大模型为主干提取视觉特征，并行构建可训练的DSM侧边适配器以提取地物目标高程几何特征；利用跨模态注意力融合机制，以视觉特征为查询、高程几何特征为键值，动态引导高度信息注入，实现内容感知的自适应模态融合。此外，本发明采用并行提示解码策略，利用批量堆叠技术构建虚拟任务批次，将多类别语义分割重构为高维并行的提示驱动二元分割任务，在较少结构修改的前提下突破了大模型原生范式的限制，并结合通道互斥与竞争机制进行端到端微调。本发明显著提升了复杂场景下的地物要素提取精度与边界完整性，具有训练成本低、泛化性强、部署灵活的优点。 
+     
+   
+   ">
+    <meta name="citation_patent_application_number" content="CN:202610169861.5A">
+    <meta name="citation_patent_number" content="CN:121661547:B">
+    <meta name="DC.date" content="2026-04-17" scheme="issue">
+    <meta name="DC.contributor" content="刘文轩" scheme="inventor">
+    <meta name="DC.contributor" content="谷金平" scheme="inventor">
+    <meta name="DC.contributor" content="王超" scheme="inventor">
+    <meta name="DC.contributor" content="李亮" scheme="inventor">
+    <meta name="DC.contributor" content="张紫阳" scheme="inventor">
+    <meta name="DC.contributor" content="陈万里" scheme="inventor">
+    <meta name="DC.contributor" content="Wuhai Dashi Intelligence Technology Co ltd" scheme="assignee">
+    <meta name="DC.relation" content="CN:113469094:A" scheme="references">
+    <meta name="DC.relation" content="CN:120913094:A" scheme="references">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,400italic,500,500italic,700">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Product+Sans">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700">
+
+    <style>
+      
+      #gb { position: absolute; top: 6px; left: auto; right: 0; width: auto; min-width: 135px !important; }   
+      body { transition: none; }
+    </style>
+    <script></script>
+
+    <script>
+      window.version = 'patent-search.search_20261106_RC00';
+
+      function sendFeedback() {
+        userfeedback.api.startFeedback({
+          'productId': '713680',
+          'bucket': 'patent-search-web',
+          'productVersion': window.version,
+        });
+      }
+
+      window.experiments = {};
+      window.experiments.patentCountries = "ae,ag,al,am,ao,ap,ar,at,au,aw,az,ba,bb,bd,be,bf,bg,bh,bj,bn,bo,br,bw,bx,by,bz,ca,cf,cg,ch,ci,cl,cm,cn,co,cr,cs,cu,cy,cz,dd,de,dj,dk,dm,do,dz,ea,ec,ee,eg,em,ep,es,fi,fr,ga,gb,gc,gd,ge,gh,gm,gn,gq,gr,gt,gw,hk,hn,hr,hu,ib,id,ie,il,in,ir,is,it,jo,jp,ke,kg,kh,km,kn,kp,kr,kw,kz,la,lc,li,lk,lr,ls,lt,lu,lv,ly,ma,mc,md,me,mg,mk,ml,mn,mo,mr,mt,mw,mx,my,mz,na,ne,ng,ni,nl,no,nz,oa,om,pa,pe,pg,ph,pl,pt,py,qa,ro,rs,ru,rw,sa,sc,sd,se,sg,si,sk,sl,sm,sn,st,su,sv,sy,sz,td,tg,th,tj,tm,tn,tr,tt,tw,tz,ua,ug,us,uy,uz,vc,ve,vn,wo,yu,za,zm,zw";
+      
+      
+      window.experiments.keywordWizard = true;
+      
+      
+      
+      window.experiments.definitions = true;
+      window.experiments.plogs = true;
+
+      window.Polymer = {
+        dom: 'shady',
+        lazyRegister: true,
+      };
+    </script>
+
+    <script src="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/webcomponentsjs/webcomponents-lite.min.js"></script>
+    <link rel="import" href="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/search-app-vulcanized.html">
+  </head>
+  <body unresolved>
+    
+    
+    <script></script>
+    <script src="//www.gstatic.com/patent-search/frontend/patent-search.search_20261106_RC00/scs/compiled_dir/search-app-vulcanized.js"></script>
+    <search-app>
+      
+      
+
+      <article class="result" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <h1 itemprop="pageTitle">CN121661547B - 一种融合dsm侧边适配器的低空遥感地物要素提取方法 
+        - Google Patents</h1>
+  <span itemprop="title">一种融合dsm侧边适配器的低空遥感地物要素提取方法 
+       </span>
+
+  <meta itemprop="type" content="patent">
+  
+  <h2>Info</h2>
+
+  <dl>
+    <dt>Publication number</dt>
+    <dd itemprop="publicationNumber">CN121661547B</dd>
+    <meta itemprop="numberWithoutCodes" content="121661547">
+    <meta itemprop="kindCode" content="B">
+    <meta itemprop="publicationDescription" content="Granted patent for invention">
+    <span>CN121661547B</span>
+    <span>CN202610169861.5A</span>
+    <span>CN202610169861A</span>
+    <span>CN121661547B</span>
+    <span>CN 121661547 B</span>
+    <span>CN121661547 B</span>
+    <span>CN 121661547B</span>
+    <span>  </span>
+    <span> </span>
+    <span> </span>
+    <span>CN 202610169861 A</span>
+    <span>CN202610169861 A</span>
+    <span>CN 202610169861A</span>
+    <span>CN 121661547 B</span>
+    <span>CN121661547 B</span>
+    <span>CN 121661547B</span>
+
+    <dt>Authority</dt>
+    <dd itemprop="countryCode">CN</dd>
+    <dd itemprop="countryName">China</dd>
+
+    <dt>Prior art keywords</dt>
+    <dd itemprop="priorArtKeywords" repeat>features</dd>
+    <dd itemprop="priorArtKeywords" repeat>dsm</dd>
+    <dd itemprop="priorArtKeywords" repeat>visual</dd>
+    <dd itemprop="priorArtKeywords" repeat>feature</dd>
+    <dd itemprop="priorArtKeywords" repeat>remote sensing</dd>
+
+    <dt>Prior art date</dt>
+    <dd><time itemprop="priorArtDate" datetime="2026-02-06">2026-02-06</time></dd>
+
+    <dt>Legal status (The legal status is an assumption and is not a legal conclusion. Google has not performed a legal analysis and makes no representation as to the accuracy of the status listed.)</dt>
+    <dd itemprop="legalStatusIfi" itemscope>
+      <span itemprop="status">Active</span>
+    </dd>
+  </dl>
+
+  <dt>Application number</dt>
+  <dd itemprop="applicationNumber">CN202610169861.5A</dd>
+
+  <dt>Other languages</dt>
+  <dd itemprop="otherLanguages" itemscope repeat>
+    <a href="/patent/CN121661547B/en">
+      <span itemprop="name">English</span> (<span itemprop="code">en</span>)
+    </a>
+  </dd>
+
+  <dt>Other versions</dt>
+  <dd itemprop="directAssociations" itemscope repeat>
+    <a href="/patent/CN121661547A/zh">
+      <span itemprop="publicationNumber">CN121661547A</span>
+      (<span itemprop="primaryLanguage">zh</span>
+    </a>
+  </dd>
+
+  <dt>Inventor</dt>
+  <dd itemprop="inventor" repeat>刘文轩</dd>
+  <dd itemprop="inventor" repeat>谷金平</dd>
+  <dd itemprop="inventor" repeat>王超</dd>
+  <dd itemprop="inventor" repeat>李亮</dd>
+  <dd itemprop="inventor" repeat>张紫阳</dd>
+  <dd itemprop="inventor" repeat>陈万里</dd>
+
+  <dt>Current Assignee (The listed assignees may be inaccurate. Google has not performed a legal analysis and makes no representation or warranty as to the accuracy of the list.)</dt>
+  <dd itemprop="assigneeCurrent" repeat>
+    Wuhai Dashi Intelligence Technology Co ltd
+  </dd>
+
+  <dt>Original Assignee</dt>
+  <dd itemprop="assigneeOriginal" repeat>Wuhai Dashi Intelligence Technology Co ltd</dd>
+
+  <dt>Priority date (The priority date is an assumption and is not a legal conclusion. Google has not performed a legal analysis and makes no representation as to the accuracy of the date listed.)</dt>
+  <dd><time itemprop="priorityDate" datetime="2026-02-06">2026-02-06</time></dd>
+
+  <dt>Filing date</dt>
+  <dd><time itemprop="filingDate" datetime="2026-02-06">2026-02-06</time></dd>
+
+  <dt>Publication date</dt>
+  <dd><time itemprop="publicationDate" datetime="2026-04-17">2026-04-17</time></dd>
+
+  
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-02-06">2026-02-06</time>
+    <span itemprop="title">Application filed by Wuhai Dashi Intelligence Technology Co ltd</span>
+    <span itemprop="type">filed</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    <span itemprop="assigneeSearch">Wuhai Dashi Intelligence Technology Co ltd</span>
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-02-06">2026-02-06</time>
+    <span itemprop="title">Priority to CN202610169861.5A</span>
+    <span itemprop="type">priority</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/CN121661547B/zh</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-03-13">2026-03-13</time>
+    <span itemprop="title">Publication of CN121661547A</span>
+    <span itemprop="type">publication</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/CN121661547A/zh</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-04-17">2026-04-17</time>
+    <span itemprop="title">Application granted</span>
+    <span itemprop="type">granted</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2026-04-17">2026-04-17</time>
+    <span itemprop="title">Publication of CN121661547B</span>
+    <span itemprop="type">publication</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    <span itemprop="documentId">patent/CN121661547B/zh</span>
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date">Status</time>
+    <span itemprop="title">Active</span>
+    <span itemprop="type">legal-status</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    <span itemprop="current" content="true" bool>Current</span>
+    
+    
+    
+  </dd>
+  <dd itemprop="events" itemscope repeat>
+    <time itemprop="date" datetime="2046-02-06">2046-02-06</time>
+    <span itemprop="title">Anticipated expiration</span>
+    <span itemprop="type">legal-status</span>
+    <span itemprop="critical" content="true" bool>Critical</span>
+    
+    
+    
+    
+  </dd>
+
+  <h2>Links</h2>
+  <ul>
+    
+
+    <li itemprop="links" itemscope repeat>
+        <meta itemprop="id" content="espacenetLink">
+        <a href="https://worldwide.espacenet.com/publicationDetails/biblio?CC=CN&amp;NR=121661547B&amp;KC=B&amp;FT=D" itemprop="url" target="_blank"><span itemprop="text">Espacenet</span></a>
+      </li>
+      
+
+    
+
+    <li itemprop="links" itemscope repeat>
+      <meta itemprop="id" content="globalDossierLink">
+      <a href="https://globaldossier.uspto.gov/result/application/CN/202610169861/1" itemprop="url" target="_blank"><span itemprop="text">Global Dossier</span></a>
+    </li>
+
+    
+
+      
+
+      
+
+      
+      <li itemprop="links" itemscope repeat>
+        <meta itemprop="id" content="stackexchangeLink">
+        <a href="https://patents.stackexchange.com/questions/tagged/CN121661547B" itemprop="url"><span itemprop="text">Discuss</span></a>
+      </li>
+  </ul>
+
+  
+
+  
+
+  <section>
+    <h2>Classifications</h2>
+    <ul>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V20/00</span>&mdash;<span itemprop="Description">Scenes; Scene-specific elements</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V20/10</span>&mdash;<span itemprop="Description">Terrestrial scenes</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V20/17</span>&mdash;<span itemprop="Description">Terrestrial scenes taken from planes or by drones</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="FirstCode" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/04</span>&mdash;<span itemprop="Description">Architecture, e.g. interconnection topology</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/045</span>&mdash;<span itemprop="Description">Combinations of networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/0455</span>&mdash;<span itemprop="Description">Auto-encoder networks; Encoder-decoder networks</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/04</span>&mdash;<span itemprop="Description">Architecture, e.g. interconnection topology</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/0464</span>&mdash;<span itemprop="Description">Convolutional networks [CNN, ConvNet]</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/08</span>&mdash;<span itemprop="Description">Learning methods</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/084</span>&mdash;<span itemprop="Description">Backpropagation, e.g. using gradient descent</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N</span>&mdash;<span itemprop="Description">COMPUTING ARRANGEMENTS BASED ON SPECIFIC COMPUTATIONAL MODELS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/00</span>&mdash;<span itemprop="Description">Computing arrangements based on biological models</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/02</span>&mdash;<span itemprop="Description">Neural networks</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/08</span>&mdash;<span itemprop="Description">Learning methods</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06N3/09</span>&mdash;<span itemprop="Description">Supervised learning</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/00</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/20</span>&mdash;<span itemprop="Description">Image preprocessing</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/26</span>&mdash;<span itemprop="Description">Segmentation of patterns in the image field; Cutting or merging of image elements to establish the pattern region, e.g. clustering-based techniques; Detection of occlusion</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/00</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/40</span>&mdash;<span itemprop="Description">Extraction of image or video features</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/00</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/70</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding using pattern recognition or machine learning</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/764</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding using pattern recognition or machine learning using classification, e.g. of video objects</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/00</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/70</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding using pattern recognition or machine learning</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/77</span>&mdash;<span itemprop="Description">Processing image or video features in feature spaces; using data integration or data reduction, e.g. principal component analysis [PCA] or independent component analysis [ICA] or self-organising maps [SOM]; Blind source separation</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/80</span>&mdash;<span itemprop="Description">Fusion, i.e. combining data from various sources at the sensor level, preprocessing level, feature extraction level or classification level</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/806</span>&mdash;<span itemprop="Description">Fusion, i.e. combining data from various sources at the sensor level, preprocessing level, feature extraction level or classification level of extracted features</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/00</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/70</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding using pattern recognition or machine learning</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V10/82</span>&mdash;<span itemprop="Description">Arrangements for image or video recognition or understanding using pattern recognition or machine learning using neural networks</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+      <li>
+        <ul itemprop="classifications" itemscope repeat>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G</span>&mdash;<span itemprop="Description">PHYSICS</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06</span>&mdash;<span itemprop="Description">COMPUTING OR CALCULATING; COUNTING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V</span>&mdash;<span itemprop="Description">IMAGE OR VIDEO RECOGNITION OR UNDERSTANDING</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V20/00</span>&mdash;<span itemprop="Description">Scenes; Scene-specific elements</span>
+            <meta itemprop="IsCPC" content="true">
+          </li>
+          <li itemprop="classifications" itemscope repeat>
+            <span itemprop="Code">G06V20/70</span>&mdash;<span itemprop="Description">Labelling scene content, e.g. deriving syntactic or semantic representations</span>
+            <meta itemprop="Leaf" content="true"><meta itemprop="IsCPC" content="true">
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  
+
+  
+
+  
+
+  <section>
+    <h2>Landscapes</h2>
+    <ul>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Engineering &amp; Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Theoretical Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Physics &amp; Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Physics &amp; Mathematics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Evolutionary Computation</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computing Systems</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Health &amp; Medical Sciences</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Multimedia</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Artificial Intelligence</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Software Systems</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Health &amp; Medical Sciences</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computational Linguistics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Biophysics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">General Engineering &amp; Computer Science</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Molecular Biology</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Mathematical Physics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Data Mining &amp; Analysis</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Biomedical Technology</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Computer Vision &amp; Pattern Recognition</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Life Sciences &amp; Earth Sciences</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Databases &amp; Information Systems</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Medical Informatics</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Remote Sensing</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+      <li itemprop="landscapes" itemscope repeat>
+        <span itemprop="name">Image Analysis</span>
+        (<span itemprop="type">AREA</span>)
+      </li>
+    </ul>
+  </section>
+
+
+  <section itemprop="abstract" itemscope>
+    <h2>Abstract</h2>
+    
+    <div itemprop="content" html><abstract lang="ZH" load-source="patent-office" mxw-id="PA775749771">
+    <div class="abstract" num="0001">本发明公开了一种融合DSM侧边适配器的低空遥感地物要素提取方法。该方法以冻结参数的预训练视觉大模型为主干提取视觉特征，并行构建可训练的DSM侧边适配器以提取地物目标高程几何特征；利用跨模态注意力融合机制，以视觉特征为查询、高程几何特征为键值，动态引导高度信息注入，实现内容感知的自适应模态融合。此外，本发明采用并行提示解码策略，利用批量堆叠技术构建虚拟任务批次，将多类别语义分割重构为高维并行的提示驱动二元分割任务，在较少结构修改的前提下突破了大模型原生范式的限制，并结合通道互斥与竞争机制进行端到端微调。本发明显著提升了复杂场景下的地物要素提取精度与边界完整性，具有训练成本低、泛化性强、部署灵活的优点。</div>
+    </abstract>
+  </div>
+  </section>
+
+  <section itemprop="description" itemscope>
+    <h2>Description</h2>
+    
+    <div itemprop="content" html><div class="description" lang="ZH" load-source="patent-office" mxw-id="PDES526722302">
+    <invention-title id="title1" lang="ZH">一种融合DSM侧边适配器的低空遥感地物要素提取方法</invention-title>
+    <technical-field>
+      <div class="description-paragraph" id="p0001">技术领域</div>
+      <div class="description-paragraph" id="p0002" num="0001">本发明属于遥感图像处理与计算机视觉技术领域，具体涉及一种基于视觉分割大模型与侧边适配技术的遥感多模态地物要素提取方法及系统。</div>
+    </technical-field>
+    <background-art>
+      <div class="description-paragraph" id="p0003">背景技术</div>
+      <div class="description-paragraph" id="p0004" num="0002">高分辨率遥感影像的语义分割与要素提取，是实现地表覆盖信息自动化解译、支撑地理空间智能感知的核心技术。近年来，随着UAV（Unmanned Aerial Vehicle，无人机）技术的飞跃式发展，低空遥感已成为获取高时空分辨率地表信息的重要手段。相较于传统的卫星遥感，无人机影像具备亚米级甚至厘米级的超高空间分辨率，且获取方式灵活、成本低廉，在城市三维建模、精细化土地利用调查、灾害应急评估及数字孪生城市构建等领域展现出巨大的应用潜力。</div>
+      <div class="description-paragraph" id="p0005" num="0003">然而，在利用无人机影像进行多类别地物要素提取的实际工程应用中，现有的技术方案仍面临严峻挑战。</div>
+      <div class="description-paragraph" id="p0006" num="0004">首先，单一光学模态在复杂场景下的解译能力遭遇瓶颈。</div>
+      <div class="description-paragraph" id="p0007" num="0005">无人机影像极高的空间分辨率虽然提供了丰富的纹理细节，但也显著增加了地物内部的光谱异质性（类内方差增大），导致椒盐噪声现象频发。在复杂的城市或自然场景中，普遍存在严重的“同谱异物”现象以及“同物异谱”现象。仅依赖视觉信息难以捕捉地物的三维空间结构差异，极易造成混淆，限制了分类精度的进一步提升。虽然引入DSM（DigitalSurface Model，数字表面模型）提供的高程几何信息可以有效辅助区分上述地物，但现有的融合方法大多采用简单的通道拼接或逐元素相加，缺乏对无人机DSM数据中常见的光流匹配噪声、空洞及边缘锯齿的自适应抑制机制，难以实现多模态特征的高效互补。</div>
+      <div class="description-paragraph" id="p0008" num="0006">其次，现有的视觉分割大模型难以直接适配多类别语义分割任务。</div>
+      <div class="description-paragraph" id="p0009" num="0007">SAM3作为基于“提示-响应”机制的大规模预训练分割模型，在自然图像分割任务中展现了强大的零样本泛化与对象分割能力。SAM3通过海量图像训练，能够根据点、框、文本等提示信息精准分割前景目标，具备良好的通用视觉特征提取能力。然而，将SAM3直接迁移至遥感多类别地物分割任务时，存在以下结构性局限：</div>
+      <div class="description-paragraph" id="p0010" num="0008">任务范式不匹配：SAM3的原生架构是基于“提示-响应”（Prompt-based）机制设计的二分类模型（即区分前景目标与背景），旨在分割特定的感兴趣对象。而低空遥感地物要素提取属于多类别像素级分类任务，要求对图像中的每一个像素赋予唯一且互斥的类别标签（同时输出建筑物、水体、道路、耕地、林地、低矮植被与其它）。SAM3无法原生支持并行输出多通道互斥的语义掩膜，限制了其在全要素制图中的应用。</div>
+      <div class="description-paragraph" id="p0011" num="0009">模态输入受限：SAM3是基于海量自然图像预训练的，其视觉编码器仅支持三通道光学信息输入，无法直接处理单通道的DSM高程数据。若对其进行全参数重新训练以适应多模态输入，不仅会破坏预训练模型已习得的通用视觉表征，且计算成本极其高昂。</div>
+      <div class="description-paragraph" id="p0012" num="0010">综上所述，如何构建一种既能保留SAM3视觉分割大模型强大的特征提取能力，又能高效融合DSM几何信息，并能将大模型的二分类范式转化为多类别地物要素语义分割框架，是当前低空遥感智能解译领域亟待解决的关键技术问题。</div>
+    </background-art>
+    <disclosure>
+      <div class="description-paragraph" id="p0013">发明内容</div>
+      <div class="description-paragraph" id="p0014" num="0011">本发明旨在解决现有遥感地物分割技术中单一光学模态解译能力不足、DSM数据融合效率低以及视觉大模型难以适配多类别分割任务等技术问题，提供一种基于视觉分割大模型与侧边适配技术的遥感多模态地物要素提取方法。</div>
+      <div class="description-paragraph" id="p0015" num="0012">本发明涉及一种利用预训练视觉分割大模型SAM3（Segment Anything Model 3，第三代视觉基础模型）作为视觉特征提取器，通过引入可训练的轻量级DSM侧边适配器构建非对称双流网络架构，并结合跨模态注意力融合机制与并行提示解码策略，实现包含高程信息的遥感影像多类别地物要素精细化提取的技术。</div>
+      <div class="description-paragraph" id="p0016" num="0013">本发明通过构建非对称双流网络架构，在保留预训练视觉大模型SAM3通用特征提取能力的基础上，引入可训练的DSM侧边适配器与跨模态注意力融合机制，实现高程几何信息的高效注入；同时，利用并行提示解码策略与通道互斥竞争机制，突破了大模型原生二分类范式的限制，实现了多类别地物要素的精细化提取。</div>
+      <div class="description-paragraph" id="p0017" num="0014">本发明的具体技术创新点如下：</div>
+      <div class="description-paragraph" id="p0018" num="0015">1、DSM侧边适配器：针对视觉大模型无法直接处理高程数据的问题，设计一种轻量级、可训练的DSM侧边适配器。该适配器用于提取DSM高程几何特征，并通过线性投影层将高程几何特征空间对齐至视觉特征空间，实现了在不破坏大模型预训练权重前提下的多模态数据接入。</div>
+      <div class="description-paragraph" id="p0019" num="0016">2、注意力融合模块：针对传统融合方法难以抑制DSM噪声的问题，使用了基于内容感知的注意力融合模块。该模块以主干网络的通用视觉特征为查询（Query），以提取的高程几何特征为键值（Key/Value），自适应地计算高程几何特征在不同空间位置的权重，并通过门控残差连接将加权后的高程几何信息动态注入视觉特征流，显著增强了模型对“同谱异物”场景的三维感知能力。</div>
+      <div class="description-paragraph" id="p0020" num="0017">3、并行提示解码策略：针对大模型原生仅支持单任务二元分割的局限，提出了一种基于虚拟批次构建的并行提示解码策略。通过在批次维度对多模态融合特征进行广播扩展（Broadcasting），并将多类别语义提示构建为一组并行查询向量，使解码器能够在一个前向传播过程中并行处理所有类别的分割请求，从而将“多任务串行”转化为“单次并行推理”。</div>
+      <div class="description-paragraph" id="p0021" num="0018">4、通道互斥与竞争机制：针对遥感影像中类别不平衡及边界模糊问题，构建了包含多类别交叉熵（Cross-Entropy，CE）与Dice系数的联合损失函数。利用Softmax函数的归一化特性，强制并行生成的多个独立二值掩膜在像素级产生概率竞争，从而将非互斥的二元预测转化为互斥的多类别语义分布，有效提升了小样本类别的分割精度及地物边缘的完整性。</div>
+      <div class="description-paragraph" id="p0022" num="0019">具体技术方案如下：</div>
+      <div class="description-paragraph" id="p0023" num="0020">一种融合DSM侧边适配器的低空遥感地物要素提取方法，包括如下步骤：</div>
+      <div class="description-paragraph" id="p0024" num="0021">步骤1，获取不同地区的低空影像数据和DSM数据，并进行预处理；</div>
+      <div class="description-paragraph" id="p0025" num="0022">步骤2，构建包含主干视觉分支与侧边适配分支的特征提取网络：</div>
+      <div class="description-paragraph" id="p0026" num="0023">主干视觉分支采用预训练并冻结参数的SAM3图像编码器，用于提取视觉特征金字塔；侧边适配分支采用DSM侧边适配器，用于从DSM数据中提取高程几何特征，并通过末端投影层将其对齐至视觉特征空间；</div>
+      <div class="description-paragraph" id="p0027" num="0024">步骤3，构建跨模态融合模块，以主干视觉分支的视觉特征作为查询，以侧边适配分支的高程几何特征作为键与值，通过多头注意力机制计算空间位置相关的注意力权重图，动态聚合有效的高程几何信息；随后通过门控残差连接将聚合后的高程几何信息平滑注入到视觉特征，生成多模态增强特征；</div>
+      <div class="description-paragraph" id="p0028" num="0025">步骤4，结合文本提示词和提示编码器，基于虚拟批次，构建并行解码任务以获得匹配特征；</div>
+      <div class="description-paragraph" id="p0029" num="0026">步骤5，将匹配后的特征输入掩膜解码器，构建联合损失进行训练，并在反向传播过程中基于互斥竞争获得多类别语义分割结果。</div>
+      <div class="description-paragraph" id="p0030" num="0027">进一步的，步骤1中，对所述低空影像数据进行预处理，并标注对应的地物要素真值标签；对所述DSM数据进行线性归一化处理；结合人工解译的地物要素真值标签，构建包含训练集、验证集与测试集的语义分割数据集。</div>
+      <div class="description-paragraph" id="p0031" num="0028">进一步的，DSM侧边适配器包含4个连续的卷积块，在卷积块末端连接一个卷积投影层，该DSM侧边适配器将单通道的归一化DSM数据<span class="patent-image-not-available"></span>逐级编码为高程几何特征<span class="patent-image-not-available"></span>，在维度上与主干视觉分支的视觉特征实现对齐。</div>
+      <div class="description-paragraph" id="p0032" num="0029">进一步的，跨模态融合模块对于图像编码器输出的每一层视觉特征<span class="patent-image-not-available"></span>，其中i为视觉特征索引，执行以下融合操作：</div>
+      <div class="description-paragraph" id="p0033" num="0030">（1）空间对齐：利用双线性插值将高程几何特征<span class="patent-image-not-available"></span>调整至与<span class="patent-image-not-available"></span>相同的空间分辨率；</div>
+      <div class="description-paragraph" id="p0034" num="0031">（2）特征归一化：特征进行层归一化，以消除特征分布的量纲差异，确保注意力计算的数值稳定性，得到<span class="patent-image-not-available"></span>和<span class="patent-image-not-available"></span>，其中Q表示查询，K和V分别表示键和值，<span class="patent-image-not-available"></span>表示层归一化；</div>
+      <div class="description-paragraph" id="p0035" num="0032">（3）注意力聚合：<span class="patent-image-not-available"></span>，即利用视觉特征作为查询，自适应地加权DSM高程几何特征，引入<span class="patent-image-not-available"></span>作为缩放因子，将点积结果调节至数值稳定的区间，<span class="patent-image-not-available"></span>表示激活函数；<span class="patent-image-not-available"></span>表示经过权重加权后的高程几何上下文特征，实现了基于视觉内容引导的高程信息动态聚合；</div>
+      <div class="description-paragraph" id="p0036" num="0033">（4）门控残差连接：<span class="patent-image-not-available"></span>，其中<span class="patent-image-not-available"></span>为初始化为0的可学习参数，<span class="patent-image-not-available"></span>为多模态增强特征。</div>
+      <div class="description-paragraph" id="p0037" num="0034">进一步的，采用基于CLIP架构的文本编码器作为提示编码器，将地物类别的自然语言描述即文本提示词转化为高维语义向量；对于N个地物类别，输入N个文本提示词，提示编码器将这些文本提示词映射为文本提示嵌入<span class="patent-image-not-available"></span>，其中D为嵌入维度。</div>
+      <div class="description-paragraph" id="p0038" num="0035">进一步的，采用轻量级的Transformer解码器架构作为掩膜解码器，包含自注意力层和互注意力层，自注意力层处理来自提示编码器的文本嵌入向量，将经过自注意力增强的语义向量担任查询向量，来自跨模态特征融合模块的多模态增强特征<span class="patent-image-not-available"></span>担任键与值，通过计算查询向量与键Key的点积相似度，实现跨模态信息的深度对齐，最终输出包含语义信息的对象查询向量；掩膜解码器末端连接一个动态掩膜预测头，用于生成最终的掩膜。</div>
+      <div class="description-paragraph" id="p0039" num="0036">进一步的，并行解码任务是指将单图多类任务转化为多图单类的并行任务，设物理训练批次大小为<span class="patent-image-not-available"></span>，类别数为<span class="patent-image-not-available"></span>，通过提示编码器生成N个类别对应的文本提示嵌入；利用张量广播操作，将融合后的多模态增强特征<span class="patent-image-not-available"></span>在批次维度复制N次，生成虚拟批次大小<span class="patent-image-not-available"></span>的扩展特征张量；将N个类别的文本提示嵌入扩展为<span class="patent-image-not-available"></span>个以确保提示匹配，将N个文本提示嵌入与虚拟批次中的扩展特征张量一一匹配。</div>
+      <div class="description-paragraph" id="p0040" num="0037">进一步的，训练过程中，DSM侧边适配器与跨模态特征融合模块采用的学习率设为<span class="patent-image-not-available"></span>，以促进高程几何特征的快速学习与对齐；对于掩膜解码器与动态掩膜预测头，学习率采用小于<span class="patent-image-not-available"></span>的值进行微调。</div>
+      <div class="description-paragraph" id="p0041" num="0038">进一步的，步骤5中构建了基于通道互斥与竞争机制的联合损失函数，包括：</div>
+      <div class="description-paragraph" id="p0042" num="0039">多类别交叉熵损失<span class="patent-image-not-available"></span>：通过在类别维度<i>N</i>上引入<i>Softmax</i>归一化操作，构建了通道间的互斥竞争机制，计算公式如下：</div>
+      <div class="description-paragraph" id="p0043" num="0040"> <span class="patent-image-not-available"></span>；</div>
+      <div class="description-paragraph" id="p0044" num="0041">其中，<i>M</i>为图像像素总数，<span class="patent-image-not-available"></span>为像素<i>i</i>属于类别<i>c</i>的真实标签，<span class="patent-image-not-available"></span>为像素<i>i</i>属于类别<i>c</i>的概率；</div>
+      <div class="description-paragraph" id="p0045" num="0042">多类别Dice损失<span class="patent-image-not-available"></span>的计算公式为：</div>
+      <div class="description-paragraph" id="p0046" num="0043"> <span class="patent-image-not-available"></span>；</div>
+      <div class="description-paragraph" id="p0047" num="0044">其中，<span class="patent-image-not-available"></span>为防止分母为零的平滑系数；</div>
+      <div class="description-paragraph" id="p0048" num="0045">最终的联合损失函数<span class="patent-image-not-available"></span>定义为：</div>
+      <div class="description-paragraph" id="p0049" num="0046"> <span class="patent-image-not-available"></span>；</div>
+      <div class="description-paragraph" id="p0050" num="0047">其中<span class="patent-image-not-available"></span>和<span class="patent-image-not-available"></span>为权重。</div>
+      <div class="description-paragraph" id="p0051" num="0048">本发明还提供一种融合DSM侧边适配器的低空遥感地物要素提取系统，包括：处理器和存储器，存储器用于存储程序指令，处理器用于调用存储器中的存储指令执行如上述技术方案所述的一种融合DSM侧边适配器的低空遥感地物要素提取方法。</div>
+      <div class="description-paragraph" id="p0052" num="0049">与现有技术相比，本发明的技术优势体现在：</div>
+      <div class="description-paragraph" id="p0053" num="0050">1、非侵入式架构扩展，实现参数高效的多模态融合：本发明提出的侧边适配器采用独立于主干网络的轻量级设计，实现了对预训练视觉分割大模型的非侵入式扩展。无需对拥有亿级参数的视觉主干进行全参数微调，仅需训练参数量极小的侧边网络即可完成DSM高程几何模态的特征提取与注入。该设计显著降低了计算资源消耗与训练时间成本，实现了多模态能力的低成本、高效率扩展。</div>
+      <div class="description-paragraph" id="p0054" num="0051">2、跨模态内容感知融合，突破“同谱异物”识别瓶颈：本发明通过跨模态注意力机制，以视觉特征为查询、高程几何特征为键值，实现了内容感知的特征融合。模型能够自适应地在不同地物区域动态加权高程信息，有效缓解“同谱异物”与“同物异谱”现象，提升复杂场景下的地物要素语义提取能力。</div>
+      <div class="description-paragraph" id="p0055" num="0052">3、创新任务范式转换，减少大模型结构修改适配：本发明提出的并行提示解码策略，利用张量广播与虚拟批次构建技术，将传统的多类别语义分割任务重构为高维并行的二元提示分割任务。该策略在不改变视觉大模型原有编解码器拓扑结构的前提下，实现了多类别语义掩膜的同步输出与互斥优化。这为原生二分类的大模型快速迁移至多类别遥感解译任务提供了一种通用的的高效解决方案。</div>
+      <div class="description-paragraph" id="p0056" num="0053">4、联合约束与平滑注入，兼顾训练稳定性与分割精度：本发明构建的互斥竞争机制联合使用了多类别CE损失与Dice损失。前者通过Softmax强制通道间竞争，确保像素分类的唯一性；后者直接优化区域重叠度，解决了遥感影像类别不平衡导致的边界破碎问题。同时，门控残差注入机制（初始化为零的<span class="patent-image-not-available"></span>参数）确保了模型在训练初期能够平滑复用大模型的预训练特征分布，避免了随机初始化侧边网络带来的优化震荡，提升了训练过程的稳定性与收敛速度。</div>
+    </disclosure>
+    <description-of-drawings>
+      <div class="description-paragraph" id="p0057">附图说明</div>
+      <div class="description-paragraph" id="p0058" num="0054">图1为本发明实施例的整体流程架构图；</div>
+      <div class="description-paragraph" id="p0059" num="0055">图2为本发明实施例中非对称双流特征提取网络结构图；</div>
+      <div class="description-paragraph" id="p0060" num="0056">图3为本发明实施例中基于注意力机制与门控残差方式的跨模态特征融合模块结构示意图；</div>
+      <div class="description-paragraph" id="p0061" num="0057">图4为本发明实施例中并行提示解码策略的逻辑示意图；</div>
+      <div class="description-paragraph" id="p0062" num="0058">图5为本发明实施例中DSM侧边适配器的详细网络结构图；</div>
+      <div class="description-paragraph" id="p0063" num="0059">图6为本发明实施例的地物要素提取结果示意图。</div>
+    </description-of-drawings>
+    <mode-for-invention>
+      <div class="description-paragraph" id="p0064">具体实施方式</div>
+      <div class="description-paragraph" id="p0065" num="0060">下面结合附图和具体实施例对本发明进行详细说明。</div>
+      <div class="description-paragraph" id="p0066" num="0061">如图1所示，本发明实施例提供的一种融合视觉分割大模型与DSM侧边适配器的低空遥感影像地物要素提取方法，包括以下步骤：</div>
+      <div class="description-paragraph" id="p0067" num="0062">S1) 数据收集与预处理；获取不同城市或地区的低空影像数据和DSM数据；对所述低空影像数据进行预处理，并标注对应的地物要素真值标签；对所述DSM数据进行线性归一化处理；结合人工解译的地物要素真值标签，构建包含训练集、验证集与测试集的语义分割数据集。</div>
+      <div class="description-paragraph" id="p0068" num="0063">S2) 构建包含主干视觉分支与侧边适配分支的特征提取网络；主干视觉分支采用预训练并冻结参数的SAM3图像编码器，用于提取视觉特征金字塔；侧边适配分支采用本发明设计的轻量级DSM侧边适配器，用于从DSM数据中提取高程几何特征，并通过末端投影层将其对齐至视觉特征空间。</div>
+      <div class="description-paragraph" id="p0069" num="0064">S3) 基于注意力机制与门控残差方式的跨模态特征融合；在特征金字塔的各个层级，利用跨模态融合模块进行特征增强。具体而言，以主干分支的视觉特征作为查询Query，以侧边分支的高程几何特征作为键Key与值Value，通过多头注意力机制计算空间位置相关的注意力权重图，动态聚合有效的高程几何信息。随后，引入可学习的门控标量，通过门控残差连接将聚合后的高程几何信息平滑注入视觉特征流，生成多模态增强特征。</div>
+      <div class="description-paragraph" id="p0070" num="0065">S4) 基于虚拟批次构建的并行解码任务；围绕并行提示解码策略，设定地物类别总数为<i>N</i>，通过提示编码器生成<i>N</i>个类别对应的文本提示嵌入；利用张量广播技术，将所述多模态增强特征在批次维度上复制<i>N</i>次，构建虚拟任务批次。随后，将<i>N</i>个语义文本嵌入与虚拟批次中的特征样本一一匹配，使用多类别单任务模型并行化实现多任务地物要素提取。</div>
+      <div class="description-paragraph" id="p0071" num="0066">S5) 并行解码与基于互斥竞争的语义生成；将匹配后的特征输入掩膜解码器，并行生成<i>N</i>个独立的二值掩膜；对所述掩膜进行维度重组，构建包含多类别CE（交叉熵）与Dice系数的联合损失函数，利用Softmax函数的归一化特性，在反向传播过程中强制同一像素位置上的N个通道产生概率竞争，从而获得互斥且边界完整的多类别语义分割结果。</div>
+      <div class="description-paragraph" id="p0072" num="0067">如图2所示，本发明提出了一种基于SAM3视觉分割大模型的非对称双流遥感地物要素提取网络。该网络主要由冻结的主干视觉分支、可训练的侧边适配分支、跨模态融合模块以及提示驱动的解码器（包括提示编码器和掩膜解码器）组成。</div>
+      <div class="description-paragraph" id="p0073" num="0068">1、主干视觉分支：采用预训练的SAM3视觉大模型中的图像编码器。该编码器基于ViT-Large（Vision Transformer）网络架构，用于处理输入的无人机光学影像<span class="patent-image-not-available"></span>，通过Patch Embedding（块编码）层和多层Transformer Block（Transformer块）提取深层语义特征并输出特征金字塔<span class="patent-image-not-available"></span>。其中<span class="patent-image-not-available"></span>的分辨率为原图的<span class="patent-image-not-available"></span>，通道数统一映射为<span class="patent-image-not-available"></span>。</div>
+      <div class="description-paragraph" id="p0074" num="0069">2、侧边适配分支：为了解决单一光学模态在低空遥感复杂场景下的分割瓶颈问题，引入高程信息，本发明设计了DSM侧边适配器，负责将DSM的物理高程信息转化为可与视觉大模型特征空间交互的高维高程几何表征，并通过内容感知机制实现自适应融合。具体实施步骤如下：</div>
+      <div class="description-paragraph" id="p0075" num="0070">如图5所示，构建一个并行训练的侧边适配器，包含4个连续的卷积块（Conv-BatchNorm-GELU，即卷积-批归一化-激活函数，步长为2），在卷积块末端连接一个<span class="patent-image-not-available"></span>的Conv投影层。该网络将单通道的归一化DSM数据<span class="patent-image-not-available"></span>逐级编码为高程几何特征图<span class="patent-image-not-available"></span>，分辨率为原图的<span class="patent-image-not-available"></span>，通道数投影至256，从而在维度上与主干视觉特征实现对齐。</div>
+      <div class="description-paragraph" id="p0076" num="0071">3、跨模态融合模块：如图3所示，对于图像编码器输出的每一层视觉特征<span class="patent-image-not-available"></span>，执行以下融合操作：</div>
+      <div class="description-paragraph" id="p0077" num="0072">（1）空间对齐：利用双线性插值将高程几何特征<span class="patent-image-not-available"></span>调整至与<span class="patent-image-not-available"></span>相同的空间分辨率。</div>
+      <div class="description-paragraph" id="p0078" num="0073">（2）特征归一化：特征进行层归一化（LayerNorm），以消除特征分布的量纲差异，确保注意力计算的数值稳定性，得到<span class="patent-image-not-available"></span>和<span class="patent-image-not-available"></span>。</div>
+      <div class="description-paragraph" id="p0079" num="0074">（3）注意力聚合：<span class="patent-image-not-available"></span>，该步骤利用视觉特征作为查询Query，自适应地加权DSM高程几何特征，引入<span class="patent-image-not-available"></span>作为缩放因子，将点积结果调节至数值稳定的区间，从而确保模型在多模态特征对齐训练时的梯度稳定性。<span class="patent-image-not-available"></span>表示经过权重加权后的高程几何上下文特征，实现了基于视觉内容引导的高程信息动态聚合。该机制能够实现内容感知的融合：例如在建筑边缘处，视觉特征突变会导致注意力权重增大，从而显著引入DSM的高度突变信息；而在平坦水面区域，权重自动降低，从而抑制DSM噪声。</div>
+      <div class="description-paragraph" id="p0080" num="0075">（4）门控残差连接：<span class="patent-image-not-available"></span>，其中<span class="patent-image-not-available"></span>为初始化为0的可学习参数。这确保了模型能够以预训练 SAM3 的最优状态进行“热启动”，避免了因侧边网络随机初始化而破坏大模型已习得的通用特征分布。随着训练推进，<span class="patent-image-not-available"></span>逐渐学习到非零值，实现高程几何信息的平滑注入。</div>
+      <div class="description-paragraph" id="p0081" num="0076">4、提示驱动的解码器包括：（1）提示编码器：采用基于CLIP（ContrastiveLanguage-Image Pre-training，对比语言-图像预训练）架构的文本编码器，将地物类别的自然语言描述（“建筑物”、“水体”、“道路”、“耕地”、“林地”、“低矮植被”与“其它”）转化为高维语义向量。对于<i>N</i>个地物类别，输入<i>N</i>个文本提示。编码器将这些文本映射为文本嵌入向量<span class="patent-image-not-available"></span>，其中<i>D</i>为嵌入维度。这些向量作为语义锚点，指导解码器在复杂的特征空间中精准定位与文本描述相匹配的视觉区域。</div>
+      <div class="description-paragraph" id="p0082" num="0077">（2）掩膜解码器：采用轻量级的Transformer Decoder（解码器）架构，包含自注意力层（Self-attention）和互注意力层（Cross-attention）。首先，通过自注意力层处理来自提示编码器的文本嵌入向量，这些向量之间进行全连接的交互计算。此过程旨在建立提示内部的上下文依赖与特征重组，使语义查询向量能够根据自身的语义属性进行自我增强，从而为后续在复杂的特征空间中进行精准定位做好表征准备。随后，利用互注意力层执行从“语义空间”到“视觉-几何空间”的映射检索。在此过程中，经过自注意力增强的语义向量担任查询向量Query，而来自跨模态特征融合模块的多模态增强特征<span class="patent-image-not-available"></span>担任键Key与值Value。通过计算查询向量Query与键 Key的点积相似度，模型能够在融合特征图上精准“检索”出与文本描述语义一致的空间区域，并将这些区域的视觉纹理与高程几何特征聚合到查询向量中，实现跨模态信息的深度对齐，最终输出包含语义信息的对象查询向量。解码器末端连接一个动态掩膜预测头，生成最终的掩膜。</div>
+      <div class="description-paragraph" id="p0083" num="0078">由于 SAM3 原生架构仅支持二元分割且大部分参数冻结，本发明采用了一种基于批量堆叠实现的并行提示解码策略，并配合分层微调进行训练，如图4所示。具体包括：</div>
+      <div class="description-paragraph" id="p0084" num="0079">1、并行提示解码策略：将“单图多类”任务转化为“多图单类”的并行任务。设物理训练批次大小<span class="patent-image-not-available"></span>，类别数<span class="patent-image-not-available"></span>（建筑物、水体、道路、耕地、林地、低矮植被与其它）。利用张量操作，将融合后的多模态特征图<span class="patent-image-not-available"></span>在批次维度复制<i>N</i>次，生成虚拟批次大小<span class="patent-image-not-available"></span>的扩展特征张量。将<i>N</i>个类别的文本嵌入扩展为<span class="patent-image-not-available"></span>个以确保提示匹配，将28组特征与提示输入提示驱动的解码器。掩膜解码器将其视为28个独立的二分类任务进行并行计算。在不修改模型底层结构的前提下，实现了多类别分割输出。</div>
+      <div class="description-paragraph" id="p0085" num="0080">2、分层学习率优化策略：鉴于本发明采用非对称双流架构，包含冻结的主干视觉分支、侧边适配分支与提示驱动的解码器，采用分层学习率策略以平衡训练稳定性与收敛速度。DSM侧边适配器与跨模态特征融合模块采用较高的学习率<span class="patent-image-not-available"></span>，以促进高程几何特征的快速学习与对齐；本实施例中，对于掩膜解码器与动态掩膜预测头采用<span class="patent-image-not-available"></span>进行微调，实际应用中可采用小于<span class="patent-image-not-available"></span>的值进行微调。这种策略既保证了新模态特征的快速学习，又防止了预训练知识的灾难性遗忘。</div>
+      <div class="description-paragraph" id="p0086" num="0081">为了在不改变SAM3二元分割架构的前提下实现高精度的多类别语义分割，并有效解决遥感影像中普遍存在的类别不平衡问题，本发明构建了基于通道互斥与竞争机制的联合损失函数。具体实施步骤如下：</div>
+      <div class="description-paragraph" id="p0087" num="0082">1、预测张量重组：动态掩膜预测头输出的原始张量形状为<span class="patent-image-not-available"></span>，其中<span class="patent-image-not-available"></span>维代表了并行处理的虚拟批次大小。为了进行多类别语义监督，首先将其重组为<span class="patent-image-not-available"></span>的标准语义分割预测张量<span class="patent-image-not-available"></span>，其中<i>B</i>为物理批次大小，<i>N</i>为地物类别总数。</div>
+      <div class="description-paragraph" id="p0088" num="0083">2、多类别CE损失：尽管并行提示解码在物理上执行的是<i>N</i>个独立的二元掩膜生成任务，输出的<i>Logits</i>值<span class="patent-image-not-available"></span>互不相关，但本发明通过在类别维度<i>N</i>上引入<i>Softmax</i>归一化操作，人为构建了通道间的互斥竞争机制。计算公式如下：</div>
+      <div class="description-paragraph" id="p0089" num="0084"> <span class="patent-image-not-available"></span>,</div>
+      <div class="description-paragraph" id="p0090" num="0085">其中，<i>M</i>为图像像素总数，<span class="patent-image-not-available"></span>为像素<i>i</i>属于类别<i>c</i>的真实标签，概率<span class="patent-image-not-available"></span>的计算是核心：</div>
+      <div class="description-paragraph" id="p0091" num="0086"> <span class="patent-image-not-available"></span>,</div>
+      <div class="description-paragraph" id="p0092" num="0087">利用<i>Softmax</i>的归一化特性，将同一像素位置<span class="patent-image-not-available"></span>上<i>N</i>个独立的 Logits 值强制映射为和为 1 的概率分布，迫使模型在同一像素位置上，压低非目标类别的概率，抬高目标类别的概率,在反向传播中强制同一像素位置上的<i>N</i>个类别通道产生概率竞争，实现类别的互斥性。</div>
+      <div class="description-paragraph" id="p0093" num="0088">3、多类别Dice损失：用于优化区域重叠度，对小样本类别（如狭窄道路、细小水体）具有高度鲁棒性。计算公式为：</div>
+      <div class="description-paragraph" id="p0094" num="0089"> <span class="patent-image-not-available"></span>,</div>
+      <div class="description-paragraph" id="p0095" num="0090">其中，<span class="patent-image-not-available"></span>为经过Softmax归一化后的预测概率，<span class="patent-image-not-available"></span>为防止分母为零的平滑系数。该损失直接优化IoU的上界，能够有效缓解大面积背景对小样本目标梯度的淹没效应。</div>
+      <div class="description-paragraph" id="p0096" num="0091">4、联合优化策略：最终的总损失函数<span class="patent-image-not-available"></span>定义为上述两者的加权和。计算公式为：</div>
+      <div class="description-paragraph" id="p0097" num="0092"> <span class="patent-image-not-available"></span>,</div>
+      <div class="description-paragraph" id="p0098" num="0093">本实施例中，设置<span class="patent-image-not-available"></span>，同等权重地优化像素分类精度和区域完整性。</div>
+      <div class="description-paragraph" id="p0099" num="0094">图6展示了本发明提出的融合DSM侧边适配器的方法在处理低空遥感影像时的多类别分割性能，并与当前主流分割网络（U-Net、Swin-Transformer）及未融合DSM的原始SAM3模型进行了对比，显示了本发明在利用DSM信息辅助区分‘同谱异物’以及保持地物边缘完整性方面的显著优势。较于传统方法出现的边界模糊和内部椒盐噪声现象，本发明的提取结果显示出更加完整的地物边缘，且区域内部更加平滑一致，与真值掩码最为接近，证明了互斥竞争机制与多模态融合策略在提升精细化提取方面的有效性。</div>
+      <div class="description-paragraph" id="p0100" num="0095">本发明实施例还提供一种融合DSM侧边适配器的低空遥感地物要素提取系统，包括：处理器和存储器，存储器用于存储程序指令，处理器用于调用存储器中的存储指令执行如上述技术方案所述的一种融合DSM侧边适配器的低空遥感地物要素提取方法。</div>
+      <div class="description-paragraph" id="p0101" num="0096">最后应说明的是：以上实施例仅用以说明本发明的技术方案，而非对其限制；尽管参照前述实施例对本发明进行了详细的说明，本领域的普通技术人员应当理解：其依然可以对前述各实施例所记载的技术方案进行修改，或者对其中部分技术特征进行等同替换；而这些修改或者替换，并不使相应技术方案的本质脱离本发明各实施例技术方案的精神和范围。</div>
+    </mode-for-invention>
+  </div>
+  </div>
+  </section>
+
+  <section itemprop="claims" itemscope>
+    <h2>Claims (<span itemprop="count">10</span>)</h2>
+    
+    <div itemprop="content" html><div class="claims" lang="ZH" load-source="patent-office" mxw-id="PCLM521345535">
+    <div class="claim"> <div class="claim" id="zh-cl0001" num="0001">
+      <div class="claim-text">1.一种融合DSM侧边适配器的低空遥感地物要素提取方法，其特征在于，包括如下步骤：</div>
+      <div class="claim-text">步骤1，获取不同地区的低空影像数据和DSM数据，并进行预处理；</div>
+      <div class="claim-text">步骤2，构建包含主干视觉分支与侧边适配分支的特征提取网络：</div>
+      <div class="claim-text">主干视觉分支采用预训练并冻结参数的SAM3图像编码器，用于提取视觉特征金字塔；侧边适配分支采用DSM侧边适配器，用于从DSM数据中提取高程几何特征，并通过末端投影层将其对齐至视觉特征空间；</div>
+      <div class="claim-text">步骤3，构建跨模态融合模块，以主干视觉分支的视觉特征作为查询，以侧边适配分支的高程几何特征作为键与值，通过多头注意力机制计算空间位置相关的注意力权重图，动态聚合有效的高程几何信息；随后通过门控残差连接将聚合后的高程几何信息平滑注入到视觉特征，生成多模态增强特征；</div>
+      <div class="claim-text">步骤4，结合文本提示词和提示编码器，基于虚拟批次，构建并行解码任务以获得匹配特征；</div>
+      <div class="claim-text">步骤5，将匹配后的特征输入掩膜解码器，构建联合损失进行训练，并在反向传播过程中基于互斥竞争获得多类别语义分割结果。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="zh-cl0002" num="0002">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">2.如权利要求1所述的一种融合DSM侧边适配器的低空遥感地物要素提取方法，其特征在于：步骤1中，对所述低空影像数据进行预处理，并标注对应的地物要素真值标签；对所述DSM数据进行线性归一化处理；结合人工解译的地物要素真值标签，构建包含训练集、验证集与测试集的语义分割数据集。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="zh-cl0003" num="0003">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">3.如权利要求1所述的一种融合DSM侧边适配器的低空遥感地物要素提取方法，其特征在于：DSM侧边适配器包含4个连续的卷积块，在卷积块末端连接一个卷积投影层，该DSM侧边适配器将单通道的归一化DSM数据<span class="patent-image-not-available"></span>逐级编码为高程几何特征<span class="patent-image-not-available"></span>，在维度上与主干视觉分支的视觉特征实现对齐。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="zh-cl0004" num="0004">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">4.如权利要求1所述的一种融合DSM侧边适配器的低空遥感地物要素提取方法，其特征在于：跨模态融合模块对于图像编码器输出的每一层视觉特征<span class="patent-image-not-available"></span>，其中i为视觉特征索引，执行以下融合操作：</div>
+      <div class="claim-text">空间对齐：利用双线性插值将高程几何特征<span class="patent-image-not-available"></span>调整至与<span class="patent-image-not-available"></span>相同的空间分辨率；</div>
+      <div class="claim-text">特征归一化：特征进行层归一化，以消除特征分布的量纲差异，确保注意力计算的数值稳定性，得到<span class="patent-image-not-available"></span>和<span class="patent-image-not-available"></span>，其中Q表示查询，K和V分别表示键和值，<span class="patent-image-not-available"></span>表示层归一化；</div>
+      <div class="claim-text">注意力聚合：<span class="patent-image-not-available"></span>，即利用视觉特征作为查询，自适应地加权DSM高程几何特征，引入<span class="patent-image-not-available"></span>作为缩放因子，将点积结果调节至数值稳定的区间，<span class="patent-image-not-available"></span>表示激活函数；<span class="patent-image-not-available"></span>表示经过权重加权后的高程几何上下文特征，实现了基于视觉内容引导的高程信息动态聚合；</div>
+      <div class="claim-text">门控残差连接：<span class="patent-image-not-available"></span>，其中<span class="patent-image-not-available"></span>为初始化为0的可学习参数，<span class="patent-image-not-available"></span>为多模态增强特征。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="zh-cl0005" num="0005">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">5.如权利要求1所述的一种融合DSM侧边适配器的低空遥感地物要素提取方法，其特征在于：采用基于CLIP架构的文本编码器作为提示编码器，将地物类别的自然语言描述即文本提示词转化为高维语义向量；对于N个地物类别，输入N个文本提示词，提示编码器将这些文本提示词映射为文本提示嵌入<span class="patent-image-not-available"></span>，其中D为嵌入维度。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="zh-cl0006" num="0006">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">6.如权利要求1所述的一种融合DSM侧边适配器的低空遥感地物要素提取方法，其特征在于：采用轻量级的Transformer解码器架构作为掩膜解码器，包含自注意力层和互注意力层，自注意力层处理来自提示编码器的文本嵌入向量，将经过自注意力增强的语义向量担任查询向量，来自跨模态特征融合模块的多模态增强特征<span class="patent-image-not-available"></span>担任键与值，通过计算查询向量与键的点积相似度，实现跨模态信息的深度对齐，最终输出包含语义信息的对象查询向量；掩膜解码器末端连接一个动态掩膜预测头，用于生成最终的掩膜。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="zh-cl0007" num="0007">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">7.如权利要求1所述的一种融合DSM侧边适配器的低空遥感地物要素提取方法，其特征在于：并行解码任务是指将单图多类任务转化为多图单类的并行任务，设物理训练批次大小为<span class="patent-image-not-available"></span>，类别数为<span class="patent-image-not-available"></span>，通过提示编码器生成N个类别对应的文本提示嵌入；利用张量广播操作，将融合后的多模态增强特征<span class="patent-image-not-available"></span>在批次维度复制N次，生成虚拟批次大小<span class="patent-image-not-available"></span>的扩展特征张量；将N个类别的文本提示嵌入扩展为<span class="patent-image-not-available"></span>个以确保提示匹配，将N个文本提示嵌入与虚拟批次中的扩展特征张量一一匹配。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="zh-cl0008" num="0008">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0006"> </claim-ref>
+      </div>
+      <div class="claim-text">8.如权利要求6所述的一种融合DSM侧边适配器的低空遥感地物要素提取方法，其特征在于：训练过程中，DSM侧边适配器与跨模态特征融合模块采用的学习率设为<span class="patent-image-not-available"></span>，以促进高程几何特征的快速学习与对齐；对于掩膜解码器与动态掩膜预测头，学习率采用小于<span class="patent-image-not-available"></span>的值进行微调。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="zh-cl0009" num="0009">
+      <div class="claim-text">
+        <claim-ref idref="zh-cl0001"> </claim-ref>
+      </div>
+      <div class="claim-text">9.如权利要求1所述的一种融合DSM侧边适配器的低空遥感地物要素提取方法，其特征在于：步骤5中构建了基于通道互斥与竞争机制的联合损失函数，包括：</div>
+      <div class="claim-text">多类别交叉熵损失<span class="patent-image-not-available"></span>：通过在类别维度<i>N</i>上引入<i>Softmax</i>归一化操作，构建了通道间的互斥竞争机制，计算公式如下：</div>
+      <div class="claim-text"> <span class="patent-image-not-available"></span>；</div>
+      <div class="claim-text">其中，<i>M</i>为图像像素总数，<span class="patent-image-not-available"></span>为像素<i>i</i>属于类别<i>c</i>的真实标签，<span class="patent-image-not-available"></span>为像素<i>i</i>属于类别<i>c</i>的概率；</div>
+      <div class="claim-text">多类别Dice损失<span class="patent-image-not-available"></span>的计算公式为：</div>
+      <div class="claim-text"> <span class="patent-image-not-available"></span>；</div>
+      <div class="claim-text">其中，<span class="patent-image-not-available"></span>为防止分母为零的平滑系数；</div>
+      <div class="claim-text">最终的联合损失函数<span class="patent-image-not-available"></span>定义为：</div>
+      <div class="claim-text"> <span class="patent-image-not-available"></span>；</div>
+      <div class="claim-text">其中<span class="patent-image-not-available"></span>和<span class="patent-image-not-available"></span>为权重。</div>
+    </div>
+    </div> <div class="claim-dependent"> <div class="claim" id="zh-cl0010" num="0010">
+      <div class="claim-text">10.一种融合DSM侧边适配器的低空遥感地物要素提取系统，其特征在于，包括：处理器和存储器，存储器用于存储程序指令，处理器用于调用存储器中的存储指令执行如权利要求1<span class="patent-image-not-available"></span>9任一项权利要求所述的融合DSM侧边适配器的低空遥感地物要素提取方法。</div>
+    </div>
+  </div> </div>
+  </div>
+  </section>
+
+  <section itemprop="application" itemscope>
+
+    <section itemprop="metadata" itemscope>
+      <span itemprop="applicationNumber">CN202610169861.5A</span>
+      <span itemprop="priorityDate">2026-02-06</span>
+      <span itemprop="filingDate">2026-02-06</span>
+      <span itemprop="title">一种融合dsm侧边适配器的低空遥感地物要素提取方法 
+       </span>
+      <span itemprop="ifiStatus">Active</span>
+      
+      <a href="/patent/CN121661547B/zh">
+        <span itemprop="representativePublication">CN121661547B</span>
+        (<span itemprop="primaryLanguage">zh</span>)
+      </a>
+    </section>
+
+    <h2>Priority Applications (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="priorityApps" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">CN202610169861.5A</span>
+            
+            <a href="/patent/CN121661547B/zh">
+              <span itemprop="representativePublication">CN121661547B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-02-06</td>
+          <td itemprop="filingDate">2026-02-06</td>
+          <td itemprop="title">一种融合dsm侧边适配器的低空遥感地物要素提取方法 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Applications Claiming Priority (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="appsClaimingPriority" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">CN202610169861.5A</span>
+            <a href="/patent/CN121661547B/zh">
+              <span itemprop="representativePublication">CN121661547B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-02-06</td>
+          <td itemprop="filingDate">2026-02-06</td>
+          <td itemprop="title">一种融合dsm侧边适配器的低空遥感地物要素提取方法 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    
+
+    <h2>Publications (2)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication Number</th>
+          <th>Publication Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="pubs" itemscope repeat>
+          <td>
+            <span itemprop="publicationNumber">CN121661547A</span>
+            
+            <a href="/patent/CN121661547A/zh">
+              CN121661547A
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2026-03-13</td>
+        </tr>
+        <tr itemprop="pubs" itemscope repeat>
+          <td>
+            <span itemprop="publicationNumber">CN121661547B</span>
+            
+            <span itemprop="thisPatent">true</span>
+            <a href="/patent/CN121661547B/zh">
+              CN121661547B
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2026-04-17</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <section itemprop="family" itemscope>
+    <h1>Family</h1>
+    <h2>ID=98999963</h2>
+
+    <h2>Family Applications (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Application Number</th>
+          <th>Title</th>
+          <th>Priority Date</th>
+          <th>Filing Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="applications" itemscope repeat>
+          <td>
+            <span itemprop="applicationNumber">CN202610169861.5A</span>
+            <span itemprop="ifiStatus">Active</span>
+            
+            <a href="/patent/CN121661547B/zh">
+              <span itemprop="representativePublication">CN121661547B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="priorityDate">2026-02-06</td>
+          <td itemprop="filingDate">2026-02-06</td>
+          <td itemprop="title">一种融合dsm侧边适配器的低空遥感地物要素提取方法 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    
+
+    <h2>Country Status (1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="countryStatus" itemscope repeat>
+          <td>
+            <span itemprop="countryCode">CN</span>
+            (<span itemprop="num">1</span>)
+            <meta itemprop="thisCountry" content="true">
+          </td>
+          <td>
+            <a href="/patent/CN121661547B/zh">
+              <span itemprop="representativePublication">CN121661547B</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    
+
+    <h2>Families Citing this family (3)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="forwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN121708505B/zh">
+              <span itemprop="publicationNumber">CN121708505B</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2026-02-13</td>
+          <td itemprop="publicationDate">2026-05-19</td>
+          <td><span itemprop="assigneeOriginal">水利部交通运输部国家能源局南京水利科学研究院</span></td>
+          <td itemprop="title">一种基于sam3的遥感土地利用地图制作方法 
+       </td>
+        </tr>
+        <tr itemprop="forwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN122223340B/zh">
+              <span itemprop="publicationNumber">CN122223340B</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2026-05-14</td>
+          <td itemprop="publicationDate">2026-08-04</td>
+          <td><span itemprop="assigneeOriginal">南京邮电大学</span></td>
+          <td itemprop="title">基于信息瓶颈的证据学习与sam3的可信医学影像分割方法 
+       </td>
+        </tr>
+        <tr itemprop="forwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN122289951B/zh">
+              <span itemprop="publicationNumber">CN122289951B</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2026-06-01</td>
+          <td itemprop="publicationDate">2026-08-18</td>
+          <td><span itemprop="assigneeOriginal">青岛市勘察测绘研究院</span></td>
+          <td itemprop="title">一种大画幅遥感影像多目标提取方法及系统 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Citations (2)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/CN113469094A/zh">
+              <span itemprop="publicationNumber">CN113469094A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2021-07-13</td>
+          <td itemprop="publicationDate">2021-10-01</td>
+          <td>
+            <span itemprop="assigneeOriginal">上海中科辰新卫星技术有限公司</span>
+          </td>
+          <td itemprop="title">一种基于多模态遥感数据深度融合的地表覆盖分类方法 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesOrig" itemscope repeat>
+          <td>
+            <a href="/patent/CN120913094A/zh">
+              <span itemprop="publicationNumber">CN120913094A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2025-08-15</td>
+          <td itemprop="publicationDate">2025-11-07</td>
+          <td>
+            <span itemprop="assigneeOriginal">河海大学</span>
+          </td>
+          <td itemprop="title">一种基于U-Net与Transformer融合架构的遥感水体提取方法及装置 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Family Cites Families (4)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/US12743844B2/en">
+              <span itemprop="publicationNumber">US12743844B2</span>
+              (<span itemprop="primaryLanguage">en</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2023-02-02</td>
+          <td itemprop="publicationDate">2026-09-22</td>
+          <td><span itemprop="assigneeOriginal">Cape Analytics, Inc.</span></td>
+          <td itemprop="title">System and method for 3D modeling 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/KR102867427B1/ko">
+              <span itemprop="publicationNumber">KR102867427B1</span>
+              (<span itemprop="primaryLanguage">ko</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2024-12-30</td>
+          <td itemprop="publicationDate">2025-10-01</td>
+          <td><span itemprop="assigneeOriginal">주식회사 메이사</span></td>
+          <td itemprop="title">수치 지형 모델 생성 서버 및 방법과 이를 포함하는 시스템 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN121053325B/zh">
+              <span itemprop="publicationNumber">CN121053325B</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2025-08-07</td>
+          <td itemprop="publicationDate">2026-06-16</td>
+          <td><span itemprop="assigneeOriginal">武汉大学</span></td>
+          <td itemprop="title">基于多模态特征约束的建筑物lod2模型扩散生成方法和系统 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferencesFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN121236382A/zh">
+              <span itemprop="publicationNumber">CN121236382A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2025-09-19</td>
+          <td itemprop="publicationDate">2025-12-30</td>
+          <td><span itemprop="assigneeOriginal">国网上海市电力公司</span></td>
+          <td itemprop="title">智慧电力场景下大模型引导的异常区域语义分割方法及系统 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li itemprop="applicationsByYear" itemscope repeat>
+        <span itemprop="year">2026</span>
+        <ul>
+          <li itemprop="application" itemscope repeat>
+            <span itemprop="filingDate">2026-02-06</span>
+            <span itemprop="countryCode">CN</span>
+            <span itemprop="applicationNumber">CN202610169861.5A</span>
+            <a href="/patent/CN121661547B/zh"><span itemprop="documentId">patent/CN121661547B/zh</span></a>
+            <span itemprop="legalStatusCat">active</span>
+            <span itemprop="legalStatus">Active</span>
+            <span itemprop="thisApp" content="true" bool></span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    </section>
+
+  <section>
+    <h2>Patent Citations (2)</h2>
+    <table>
+      <caption>* Cited by examiner, † Cited by third party</caption>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Priority date</th>
+          <th>Publication date</th>
+          <th>Assignee</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/CN113469094A/zh">
+              <span itemprop="publicationNumber">CN113469094A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2021-07-13</td>
+          <td itemprop="publicationDate">2021-10-01</td>
+          <td><span itemprop="assigneeOriginal">上海中科辰新卫星技术有限公司</span></td>
+          <td itemprop="title">一种基于多模态遥感数据深度融合的地表覆盖分类方法 
+       </td>
+        </tr>
+        <tr itemprop="backwardReferences" itemscope repeat>
+          <td>
+            <a href="/patent/CN120913094A/zh">
+              <span itemprop="publicationNumber">CN120913094A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+            <span itemprop="examinerCited">*</span>
+            
+          </td>
+          <td itemprop="priorityDate">2025-08-15</td>
+          <td itemprop="publicationDate">2025-11-07</td>
+          <td><span itemprop="assigneeOriginal">河海大学</span></td>
+          <td itemprop="title">一种基于U-Net与Transformer融合架构的遥感水体提取方法及装置 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  
+
+  
+
+  <section>
+    <h2>Also Published As</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication number</th>
+          <th>Publication date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="docdbFamily" itemscope repeat>
+          <td>
+            <a href="/patent/CN121661547A/zh">
+              <span itemprop="publicationNumber">CN121661547A</span>
+              (<span itemprop="primaryLanguage">zh</span>)
+            </a>
+          </td>
+          <td itemprop="publicationDate">2026-03-13</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Similar Documents</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Publication</th>
+          <th>Publication Date</th>
+          <th>Title</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN113160234B/zh">
+                <span itemprop="publicationNumber">CN113160234B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2021-12-14">2021-12-14</time>
+            
+            
+          </td>
+          <td itemprop="title">基于超分辨率和域自适应的无监督遥感图像语义分割方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN121661547A/zh">
+                <span itemprop="publicationNumber">CN121661547A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-03-13">2026-03-13</time>
+            
+            
+          </td>
+          <td itemprop="title">一种融合dsm侧边适配器的低空遥感地物要素提取方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="6706226248104748348">
+              <a href="/scholar/6706226248104748348"><span itemprop="scholarAuthors">Cheng et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2023">2023</time>
+            
+          </td>
+          <td itemprop="title">A survey on image semantic segmentation using deep learning techniques</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117033609A/zh">
+                <span itemprop="publicationNumber">CN117033609A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2023-11-10">2023-11-10</time>
+            
+            
+          </td>
+          <td itemprop="title">文本视觉问答方法、装置、计算机设备和存储介质 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN113159056A/zh">
+                <span itemprop="publicationNumber">CN113159056A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2021-07-23">2021-07-23</time>
+            
+            
+          </td>
+          <td itemprop="title">图像分割方法、装置、设备及存储介质 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN113836319B/zh">
+                <span itemprop="publicationNumber">CN113836319B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2023-08-01">2023-08-01</time>
+            
+            
+          </td>
+          <td itemprop="title">融合实体邻居的知识补全方法及系统 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN110781894B/zh">
+                <span itemprop="publicationNumber">CN110781894B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-04-04">2025-04-04</time>
+            
+            
+          </td>
+          <td itemprop="title">点云语义分割方法、装置及电子设备 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117058367A/zh">
+                <span itemprop="publicationNumber">CN117058367A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2023-11-14">2023-11-14</time>
+            
+            
+          </td>
+          <td itemprop="title">高分辨率遥感影像建筑物语义分割方法及装置 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN121305081A/zh">
+                <span itemprop="publicationNumber">CN121305081A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-01-09">2026-01-09</time>
+            
+            
+          </td>
+          <td itemprop="title">基于视觉-语言交互的遥感影像开放词汇分割方法和系统 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN115496910B/zh">
+                <span itemprop="publicationNumber">CN115496910B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2023-04-07">2023-04-07</time>
+            
+            
+          </td>
+          <td itemprop="title">基于全连接图编码及双重扩张残差的点云语义分割方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN121279319A/zh">
+                <span itemprop="publicationNumber">CN121279319A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-01-06">2026-01-06</time>
+            
+            
+          </td>
+          <td itemprop="title">一种基于扩散模型的渐进式跨模态图像文本对齐方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117934840A/zh">
+                <span itemprop="publicationNumber">CN117934840A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-04-26">2024-04-26</time>
+            
+            
+          </td>
+          <td itemprop="title">一种融合双邻域特征和全局空间感知的点云场景分割方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117953375A/zh">
+                <span itemprop="publicationNumber">CN117953375A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-04-30">2024-04-30</time>
+            
+            
+          </td>
+          <td itemprop="title">一种基于多任务结构的遥感影像乡村道路提取方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN121883842A/zh">
+                <span itemprop="publicationNumber">CN121883842A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-04-17">2026-04-17</time>
+            
+            
+          </td>
+          <td itemprop="title">一种结合细粒度特征增强的遥感任务通用处理方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN118196628A/zh">
+                <span itemprop="publicationNumber">CN118196628A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-06-14">2024-06-14</time>
+            
+            
+          </td>
+          <td itemprop="title">基于不同预训练特征提取骨干的增强型语义-位置特征融合网络方法、装置及应用 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN122115876A/zh">
+                <span itemprop="publicationNumber">CN122115876A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-05-29">2026-05-29</time>
+            
+            
+          </td>
+          <td itemprop="title">一种融合几何残差的层次化轻量点云语义分割方法及系统 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN119762962B/zh">
+                <span itemprop="publicationNumber">CN119762962B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-10-10">2025-10-10</time>
+            
+            
+          </td>
+          <td itemprop="title">基于模态协同视觉语言大模型分层剪枝的图像分割方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN119648749A/zh">
+                <span itemprop="publicationNumber">CN119648749A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2025-03-18">2025-03-18</time>
+            
+            
+          </td>
+          <td itemprop="title">基于空间通道求和注意力的目标跟踪方法与系统 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN110633706B/zh">
+                <span itemprop="publicationNumber">CN110633706B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2022-03-29">2022-03-29</time>
+            
+            
+          </td>
+          <td itemprop="title">一种基于金字塔网络的语义分割方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            
+            <meta itemprop="isScholar" content="true">
+              <meta itemprop="scholarID" content="17293750027511327839">
+              <a href="/scholar/17293750027511327839"><span itemprop="scholarAuthors">Zhang et al.</span></a>
+            
+          </td>
+          <td>
+            
+            <time itemprop="publicationDate" datetime="2025">2025</time>
+            
+          </td>
+          <td itemprop="title">S2-PCN: Joint skeleton and surface point cloud completion network via geometry disentangle</td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN121937547B/zh">
+                <span itemprop="publicationNumber">CN121937547B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-06-19">2026-06-19</time>
+            
+            
+          </td>
+          <td itemprop="title">基于语义场景图的双流点云压缩方法及系统 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN121982305B/zh">
+                <span itemprop="publicationNumber">CN121982305B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-08-18">2026-08-18</time>
+            
+            
+          </td>
+          <td itemprop="title">基于Transformer改进的实时语义分割方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN122309795A/zh">
+                <span itemprop="publicationNumber">CN122309795A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2026-06-30">2026-06-30</time>
+            
+            
+          </td>
+          <td itemprop="title">一种基于双曲率语义对齐哈希的图像检索方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN117058674A/zh">
+                <span itemprop="publicationNumber">CN117058674A</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2023-11-14">2023-11-14</time>
+            
+            
+          </td>
+          <td itemprop="title">基于注意力的Water-Lite-HRNet遥感图像水体分割方法 
+       </td>
+        </tr>
+        <tr itemprop="similarDocuments" itemscope repeat>
+          <td>
+            <meta itemprop="isPatent" content="true">
+              <a href="/patent/CN113255530B/zh">
+                <span itemprop="publicationNumber">CN113255530B</span>
+                (<span itemprop="primaryLanguage">zh</span>)
+              </a>
+            
+            
+          </td>
+          <td>
+            <time itemprop="publicationDate" datetime="2024-03-29">2024-03-29</time>
+            
+            
+          </td>
+          <td itemprop="title">基于注意力的多通道数据融合网络架构及数据处理方法 
+       </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Legal Events</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Code</th>
+          <th>Title</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-03-13">2026-03-13</time></td>
+          <td itemprop="code">PB01</td>
+          <td itemprop="title">Publication</td>
+          <td>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-03-13">2026-03-13</time></td>
+          <td itemprop="code">PB01</td>
+          <td itemprop="title">Publication</td>
+          <td>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-03-31">2026-03-31</time></td>
+          <td itemprop="code">SE01</td>
+          <td itemprop="title">Entry into force of request for substantive examination</td>
+          <td>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-03-31">2026-03-31</time></td>
+          <td itemprop="code">SE01</td>
+          <td itemprop="title">Entry into force of request for substantive examination</td>
+          <td>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-04-17">2026-04-17</time></td>
+          <td itemprop="code">GR01</td>
+          <td itemprop="title">Patent grant</td>
+          <td>
+          </td>
+        </tr>
+        <tr itemprop="legalEvents" itemscope repeat>
+          <td><time itemprop="date" datetime="2026-04-17">2026-04-17</time></td>
+          <td itemprop="code">GR01</td>
+          <td itemprop="title">Patent grant</td>
+          <td>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</article>
+
+    </search-app>
+    
+    <script></script>
+    <script type="text/javascript" src="//www.gstatic.com/feedback/api.js"></script>
+    <script type="text/javascript" src="//www.gstatic.com/feedback/js/help/prod/service/lazy.min.js"></script>
+    <script type="text/javascript">
+      if (window.help && window.help.service) {
+        helpApi = window.help.service.Lazy.create(0, {apiKey: 'AIzaSyDTEI_0tLX4varJ7bwK8aT-eOI5qr3BmyI', locale: 'en-US'});
+        window.requestedSurveys = new Set();
+        window.requestSurvey = function(triggerId) {
+          if (window.requestedSurveys.has(triggerId)) {
+            return;
+          }
+          window.requestedSurveys.add(triggerId);
+          helpApi.requestSurvey({
+            triggerId: triggerId,
+            enableTestingMode: false,
+            callback: (requestSurveyCallbackParam) => {
+              if (!requestSurveyCallbackParam.surveyData) {
+                return;
+              }
+              helpApi.presentSurvey({
+                productData: {
+                  productVersion: window.version,
+                  customData: {
+                    "experiments": "",
+                  },
+                },
+                surveyData: requestSurveyCallbackParam.surveyData,
+                colorScheme: 1,
+                customZIndex: 10000,
+              });
+            }
+          });
+        };
+
+        window.requestSurvey('YXTwAsvoW0kedxbuTdH0RArc9VhT');
+      }
+    </script>
+    <script src="/sw/null_loader.js"></script>
+  </body>
+</html>
